@@ -1,17 +1,25 @@
 # Project-Gemini
 
-Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. Volume 10 studies the parity of the number of prime factors of a shifted prime. Volume 9 bounds the error from truncating the weighted sum at 100 factors.
+Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. Volume 11 estimates the sum without using the sign of the twin prime count. Volume 10 studies the parity of the number of prime factors of a shifted prime. Volume 9 bounds the error from truncating the weighted sum at 100 factors.
 
 **Twin primes remain open.** The papers give proposed mathematical arguments and reproducible numerical bounds. They have not undergone independent peer review or formal verification. Some articles state additional hypotheses explicitly.
 
 ## Start here
+
+- [Three-page guide to volume 11](reports/DirectBoundGuide.pdf) summarizes the direct bound and the comparison examples.
+- [Direct estimate](reports/elevenmain.pdf) gives the sieve argument and the stronger conditional result.
+- [Four-factor comparison](reports/ellpfour.pdf) shows what the divisor counts through level $5/8$ can miss.
+- [Mixed moments](reports/elmom.pdf) reduces the problem to a correlation over pairs of composites at gap two.
+- [Complete volume 11](reports/DirectBoundReport.pdf) collects seven articles in 50 pages.
+- [Review and reproduction notes](REVIEW.md) connect the proofs to the source files and arithmetic checks.
+
+### Earlier parity results
 
 - [Three-page guide](reports/ParityBoundsGuide.pdf) gives the main estimates, proof sketches and open conditions.
 - [Switched sieve](reports/tenthswitch.pdf) derives the new sufficient thresholds for primes.
 - [Fixed-gap calculation](reports/tenthfixed.pdf) proves the parity estimates on two larger sets of integers.
 - [Two-sided test](reports/tenthpair.pdf) applies the same weight to both numbers at distance two.
 - [Complete volume 10](reports/ParityBoundsReport.pdf) contains the guide and eight articles in 53 pages.
-- [Review and reproduction notes](REVIEW.md) connect the proof steps to the source files and numerical checks.
 
 ## What the bound says
 
@@ -30,6 +38,14 @@ $$
 This lowers the proposed truncation bound by **26.5%** from the previous 0.00259588. The signed estimate stops after identifying the 89 smallest factors except at very small scales. The correction tracks the size of a marked factor in 32 bands.
 
 The inequality would give $S_{100}<2.00190886$ for all sufficiently large $x$. A bound of $S_{100}\le 1.99809114$ along an unbounded sequence would then imply infinitely many twin primes. Establishing such a sequence, including the stronger target of 1.989, remains open. A smaller truncation error alone cannot exclude $T/N\to 0$.
+
+## Brandon's question about a direct upper bound
+
+The proposed direct estimate is **$\limsup S_{100}<4.7872$**. This estimate uses the earlier tail analysis and the sieve estimates in volume 10, including [Pascadi's preprint](https://arxiv.org/abs/2505.00653v2). A version using classical level $1/2$ and an earlier absolute tail gives $7.0612$. The additional unproved distribution hypothesis at level $0.90$ in Section 5 of the [direct estimate](reports/elevenmain.pdf) gives $2.497784$ conditionally. **A direct upper bound below $2.5$ remains open.**
+
+Subtract the indicator of having no prime factor below $x^{0.276}$, weighted by $\log n/\log x$, from the divisor sum before averaging. This combines the signed factor counts and makes the coefficient of the divisor one vanish exactly. Restore only qualifying composites by sieving their predecessors. The earlier [volume 6 bound](research/06-parity/sixthsieve.tex) of $3.4809$ involves $B+2T/3+R$ after normalization. Dropping the twin term to bound the semiprime sum $B$ would use the excluded sign.
+
+The [four-factor example](reports/ellpfour.pdf) gives artificial weights on odd composites for which the analogous sum exceeds $2.5468$ in the limit. Every odd divisor test $1<d\le x^{5/8}$ has the expected count with arbitrary logarithmic savings, even on subintervals. The example also respects upper multipliers of $3.2$ for semiprimes and $2$ for every higher fixed factor count on compact subsets of the factor simplex. These tests alone cannot force a bound below $2.5$. The example does not require $n-2$ to be prime. It gives no lower bound on the actual $S_{100}$.
 
 ## A direct test along a sequence
 
@@ -51,7 +67,7 @@ Run the commands below from this directory (`papers/project-gemini/`) with Pytho
 python3 reproduce.py quick
 ```
 
-This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. The program also checks the volume 10 guide, fixed-gap calculation and two-sided test. The program checks the inequalities with rational arithmetic. The printed decimal is rounded.
+This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. It also checks selected volume 10 bounds, the volume 11 direct calculation and the four-factor comparison. The direct calculation should print 4.787189922 as its rounded upper estimate. The inequalities are checked with rational arithmetic.
 
 To regenerate the volume 9 count tables, run the following with a C++17 compiler named `g++` that supports 128-bit integers and signed-overflow checks.
 
@@ -59,14 +75,14 @@ To regenerate the volume 9 count tables, run the following with a C++17 compiler
 (cd research/09-moving-cutoff && python3 ninthmain_check.py)
 ```
 
-For a full rebuild of volume 10, use the same compiler and install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
+For a full rebuild of volume 11, install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 reproduce.py full
 ```
 
-The PDFs and regenerated source archive go to `build/10-parity-bounds/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
+The PDFs and regenerated source archive go to `build/11-direct-bound/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
 
 ## Research archive
 
@@ -74,6 +90,7 @@ Each volume preserves its original notation and numerical bounds. Later estimate
 
 | Volume | Report | Guide | Sources and checks |
 | --- | --- | --- | --- |
+| 11 | [A direct bound for the 100-factor sum](reports/DirectBoundReport.pdf) | [3 pages](reports/DirectBoundGuide.pdf) | [Direct bound](research/11-direct-bound/) |
 | 10 | [One-sided parity estimates at shift two](reports/ParityBoundsReport.pdf) | [3 pages](reports/ParityBoundsGuide.pdf) | [Parity bounds](research/10-parity-bounds/) |
 | 9 | [The 100-factor error with a moving cutoff](reports/MovingCutoffReport.pdf) | [3 pages](reports/MovingCutoffGuide.pdf) | [Moving cutoff](research/09-moving-cutoff/) |
 | 8 | [Cancellation across the 100-factor cutoff](reports/CancellationReport.pdf) | [3 pages](reports/CancellationGuide.pdf) | [Cancellation](research/08-cancellation/) |

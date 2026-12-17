@@ -1,4 +1,13 @@
-# Reviewing the parity and truncation estimates
+# Reviewing the direct, parity and truncation estimates
+
+## Volume 11 proof and checks
+
+Read the [guide](reports/DirectBoundGuide.pdf) and [check list](research/11-direct-bound/NOTES11.md). The page ranges refer to the [50-page report](reports/DirectBoundReport.pdf). A direct proof with an upper bound below $2.5$ is still missing.
+
+1. On pages 4–8 check the exact cancellation of the coefficient of divisor one in the [direct bound](reports/elevenmain.pdf). In particular the lower sieve must have coefficient exactly one, and the subtraction must retain $\log n/\log x$. Check the lower estimate of [volume 10](research/10-parity-bounds/tenthpacking.tex) at $a=0.276$. The cost for three or more marked factors is charged once across the two- and three-factor inputs.
+2. On pages 9–11 inspect the passage from the [marked estimate](research/10-parity-bounds/tenthanalytic.tex) for primes to products of primes. For two large prime factors the draft expands each with the Heath–Brown identity. Check [Pascadi, Propositions 4.4, 5.2 and 5.5](https://arxiv.org/abs/2505.00653v2) for an intermediate variable and [Maynard, Proposition 5.2 and Section 7](https://arxiv.org/abs/2006.07088v1) for two long variables. Page 12 separates the classical input from the open level-$0.90$ hypothesis.
+3. Pages 14–23 introduce the [marked weights](reports/ellptransfer.pdf) and [partial transfer](reports/elchen.pdf). Pages 24–29 use the [four-factor exchange](reports/ellpfour.pdf). Check every cancelled divisor on page 25, the loss from each triple on page 26, the limiting semiprime densities on page 27 and the inner and outer approximations on page 28. The signed variant on page 29 restores the count at divisor one by allowing negative mass on primes.
+4. Pages 30–40 give a second signed construction. Its factor density bound and exponent differ from the four-factor case. Pages 41–46 give a [relation with a mixed moment](reports/elmom.pdf) at gap two. Only the comparison example in that article drops the gap constraint. Pages 47–50 study the cost of a particular class of smooth weights. None of these comparison results bounds the actual prime sum from below.
 
 ## Volume 10 proof and checks
 
@@ -38,13 +47,13 @@ Run these commands from the Project-Gemini directory under `papers/`. Keep asser
 
 | Command | What it does |
 | --- | --- |
-| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected volume 10 bounds. |
-| `python3 reproduce.py pdf` | Rebuilds volume 10 and its ZIP without rerunning the numerical programs. |
-| `python3 reproduce.py full` | Checks the sieve table and all nine volume 10 programs, then builds the report. |
-| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 10 works. |
+| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected bounds in volumes 10 and 11. |
+| `python3 reproduce.py pdf` | Rebuilds volume 11 and its ZIP without rerunning the numerical programs. |
+| `python3 reproduce.py full` | Runs the volume 11 checks and builds the report. |
+| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 11 works. |
 | `python3 reproduce.py full --volume all` | Rebuilds every volume in order with its original checks. |
 
-The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
+The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Some earlier full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
 
 Each volume keeps the sources and checkers used for that edition, including shared files. The [build wrapper](reproduce.py) assembles the older inputs expected by each script in a temporary directory, then copies the regenerated PDFs and ZIPs to `build/`. The original reports remain untouched. To keep single-volume builds independent, earlier PDFs included in a ZIP come from the committed reports. Timestamps and PDF metadata can change across builds.
 

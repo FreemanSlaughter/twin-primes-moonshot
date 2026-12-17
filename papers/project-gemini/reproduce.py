@@ -18,6 +18,7 @@ VOLUMES = (
     ("08-cancellation", "eighth.py"),
     ("09-moving-cutoff", "ninth.py"),
     ("10-parity-bounds", "tenth.py"),
+    ("11-direct-bound", "eleven.py"),
 )
 
 
@@ -68,15 +69,17 @@ def main():
                         choices=["quick", "pdf", "full"],
                         help="Selected checks, PDF build, or build with all volume checks")
     parser.add_argument("--volume", choices=[str(i) for i in range(1, len(VOLUMES)+1)] + ["all"],
-                        help="Volume for pdf or full (default 10)")
+                        help="Volume for pdf or full (default 11)")
     args = parser.parse_args()
     if args.action == "quick":
         if args.volume:
-            parser.error("The quick checks use volumes 9 and 10. Omit --volume.")
+            parser.error("The quick checks use volumes 9 through 11. Omit --volume.")
         run([sys.executable, "ninthmain_check.py", "--reuse"],
             cwd=sources("09-moving-cutoff"), check=True)
         for script in ("tenthguide_check.py", "tenthfixed_check.py", "tenthpair_check.py"):
             run([sys.executable, script], cwd=sources("10-parity-bounds"), check=True)
+        for script in ("elevenmain_check.py", "ellpfour_check.py"):
+            run([sys.executable, script], cwd=sources("11-direct-bound"), check=True)
         return
     volumes = range(1, len(VOLUMES)+1) if args.volume == "all" else [int(args.volume or len(VOLUMES))]
     for volume in volumes:
