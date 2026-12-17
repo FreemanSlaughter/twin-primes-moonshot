@@ -1,15 +1,17 @@
 # Project-Gemini
 
-Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. The latest work studies how much error comes from omitting integers with more than 100 distinct prime factors.
+Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. Volume 10 studies the parity of the number of prime factors of a shifted prime. Volume 9 bounds the error from truncating the weighted sum at 100 factors.
 
 **Twin primes remain open.** The papers give proposed mathematical arguments and reproducible numerical bounds. They have not undergone independent peer review or formal verification. Some articles state additional hypotheses explicitly.
 
 ## Start here
 
-- [Three-page guide](reports/MovingCutoffGuide.pdf) covers the latest estimate, proof sketches and limitations.
-- [Main proof](reports/ninthmain.pdf) gives the argument and error budget in ten pages.
-- [Complete report](reports/MovingCutoffReport.pdf) includes the guide, main proof and seven companion articles.
-- [Review and reproduction notes](REVIEW.md) connect the proof steps to the source files and computational checks.
+- [Three-page guide](reports/ParityBoundsGuide.pdf) gives the main estimates, proof sketches and open conditions.
+- [Switched sieve](reports/tenthswitch.pdf) derives the new sufficient thresholds for primes.
+- [Fixed-gap calculation](reports/tenthfixed.pdf) proves the parity estimates on two larger sets of integers.
+- [Two-sided test](reports/tenthpair.pdf) applies the same weight to both numbers at distance two.
+- [Complete volume 10](reports/ParityBoundsReport.pdf) contains the guide and eight articles in 53 pages.
+- [Review and reproduction notes](REVIEW.md) connect the proof steps to the source files and numerical checks.
 
 ## What the bound says
 
@@ -19,7 +21,7 @@ $$
 W(n)=\sum_{d\mid n}\mu(d)\left(\frac{\log(n/d^2)}{\log x}\right)_+.
 $$
 
-The [latest draft](research/09-moving-cutoff/ninthmain.tex) argues that
+The [volume 9 proof](reports/ninthmain.pdf) argues that
 
 $$
 \limsup_{x\to\infty}\left|T/N + S_{100} - 2\right| < 0.00190886.
@@ -31,38 +33,40 @@ The inequality would give $S_{100}<2.00190886$ for all sufficiently large $x$. A
 
 ## A direct test along a sequence
 
-The [variable-cutoff note](reports/ninthadaptive.pdf) studies the primes $p$ for which the smallest prime factor of $p+2$ is at least $x^a$. Write $R_a$ for their count and $Q_a$ for the same count weighted by $(-1)^{\Omega(p+2)}$, where $\Omega$ counts prime factors with multiplicity. The proposed inequality is uniform for $0.265\le a\le0.268$.
+For $a$ in $J=[0.265,0.268]$, retain only primes $p$ in $(x/2,x]$ for which $p+2$ has no prime factor below $x^a$. Let $R_a$ be their count and $Q_a$ their sum weighted by $(-1)^{\Omega(p+2)}$, with $\Omega$ counting prime factors with multiplicity. The [lower sieve](research/10-parity-bounds/tenthpacking.tex) and [switched sieve](reports/tenthswitch.pdf) give the proposed uniform estimate
 
 $$
-2T+Q_a-0.16 R_a\ge(0.02664-o(1))N.
+2T+Q_a-0.1855R_a\ge(0.02636-o(1))N.
 $$
 
-If the lower limit of the minimum of $Q_a/R_a$ over that interval is at most 0.16, then $\limsup T/N\ge0.01332$ and $\liminf S_{100}<1.98858886$. The cutoff may vary with $x$. **The parity condition is open.** See the [lower sieve argument](research/09-moving-cutoff/ninthparity.tex) for the input to this test.
+This raises the sufficient threshold from [0.1600 in volume 9](reports/ninthadaptive.pdf) to **0.1855 on the same interval**. If $\liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le 0.1855$, then $\limsup T/N\ge0.01318$ and $\liminf S_{100}<1.98872886$. The cutoff may vary with $x$. On $[0.2675,0.2685]$, a threshold of 0.1877 suffices. **The required upper estimate for primes is open.** The truncation error is unchanged.
+
+The [fixed-gap paper](reports/tenthfixed.pdf) keeps the test on $m+2$ and allows $m$ to have up to three prime factors, all at least $x^{1/7}$. For this larger set the draft proves a bias below 0.1313. With up to four factors, all at least $x^{1/8}$, the bound is below $-0.0019$. Transferring either bound to prime $m$ requires controlling the contribution from composite $m$. The [two-sided paper](reports/tenthpair.pdf) instead gives sufficient conditions on a correlation at the single shift two. Those conditions also remain open.
 
 ## Reproduce the calculation
 
-From the repository root, with Python 3.10 or later and assertions enabled, run
+Run the commands below from this directory (`papers/project-gemini/`) with Python 3.10 or later and assertions enabled.
 
 ```sh
 python3 reproduce.py quick
 ```
 
-This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. The last line gives the alternative estimate using Maynard alone. The program checks the inequalities with rational arithmetic. The printed decimal is rounded.
+This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. The program also checks the volume 10 guide, fixed-gap calculation and two-sided test. The program checks the inequalities with rational arithmetic. The printed decimal is rounded.
 
-To regenerate the count tables, run the following from the repository root with a C++17 compiler named `g++` that supports 128-bit integers and signed-overflow checks.
+To regenerate the volume 9 count tables, run the following with a C++17 compiler named `g++` that supports 128-bit integers and signed-overflow checks.
 
 ```sh
 (cd research/09-moving-cutoff && python3 ninthmain_check.py)
 ```
 
-For a full rebuild of the latest volume, install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
+For a full rebuild of volume 10, use the same compiler and install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 reproduce.py full
 ```
 
-The PDFs and regenerated source archive go to `build/09-moving-cutoff/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
+The PDFs and regenerated source archive go to `build/10-parity-bounds/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
 
 ## Research archive
 
@@ -70,6 +74,7 @@ Each volume preserves its original notation and numerical bounds. Later estimate
 
 | Volume | Report | Guide | Sources and checks |
 | --- | --- | --- | --- |
+| 10 | [One-sided parity estimates at shift two](reports/ParityBoundsReport.pdf) | [3 pages](reports/ParityBoundsGuide.pdf) | [Parity bounds](research/10-parity-bounds/) |
 | 9 | [The 100-factor error with a moving cutoff](reports/MovingCutoffReport.pdf) | [3 pages](reports/MovingCutoffGuide.pdf) | [Moving cutoff](research/09-moving-cutoff/) |
 | 8 | [Cancellation across the 100-factor cutoff](reports/CancellationReport.pdf) | [3 pages](reports/CancellationGuide.pdf) | [Cancellation](research/08-cancellation/) |
 | 7 | [Twin primes, ranks and short averages](reports/RankReport.pdf) | [3 pages](reports/RankGuide.pdf) | [Ranks](research/07-ranks/) |
