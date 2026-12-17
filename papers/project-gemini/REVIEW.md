@@ -1,5 +1,14 @@
 # Reviewing the direct, parity and truncation estimates
 
+## Volume 12 proof and checks
+
+Read the [guide](reports/TwoMarksGuide.pdf) and [verification notes](research/12-two-marks/NOTES12.md). Page numbers here refer to the [48-page report](reports/TwoMarksReport.pdf).
+
+1. Pages 4–9 give the [combined proof](reports/twbal.pdf). Check the cancellation at divisor one, the transfer of the volume 11 product estimates and the loss from changing the exponent $0.110$ in the single-mark lower sieve. The [interval verifier](research/12-two-marks/twbal_check.cpp) checks every proposed level in [the table](research/12-two-marks/twbal.raw). The [combination step](research/12-two-marks/twbal_check.py) selects a level independently for each term, with the same underlying product mass.
+2. Pages 10–19 give two lower-sieve improvements. Check that the second prime is the least factor of the cofactor, that the two restored intervals are disjoint and that the original coefficient at divisor one stays equal to one. The parity test on page 19 is sufficient for the desired sequence. The ratio estimate on the shifted primes remains open.
+3. Pages 20–30 derive the five weighted upper sieves and the signs of the single and pair terms. Check the sieve supports for each ordered pair. The positive correction on the four- and five-factor simplices is charged once. Pages 31–38 concern the two-factor sum alone. Check the Selberg square on composite predecessors and the Bernstein polynomial inequalities up to the exponent $5/24$.
+4. Pages 39–43 give a [conditional estimate](reports/twlev.pdf). Verify that each modulus has a unique set of marks, that its signed error enters with coefficient $-\mu(d)$ and that the unproved hypothesis is kept separate. Pages 44–48 optimize a class of squares on pairs of composites. The minimum applies only to that method.
+
 ## Volume 11 proof and checks
 
 Read the [guide](reports/DirectBoundGuide.pdf) and [check list](research/11-direct-bound/NOTES11.md). The page ranges refer to the [50-page report](reports/DirectBoundReport.pdf). A direct proof with an upper bound below $2.5$ is still missing.
@@ -47,13 +56,13 @@ Run these commands from the Project-Gemini directory under `papers/`. Keep asser
 
 | Command | What it does |
 | --- | --- |
-| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected bounds in volumes 10 and 11. |
-| `python3 reproduce.py pdf` | Rebuilds volume 11 and its ZIP without rerunning the numerical programs. |
-| `python3 reproduce.py full` | Runs the volume 11 checks and builds the report. |
-| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 11 works. |
+| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected bounds in volumes 10 through 12. |
+| `python3 reproduce.py pdf` | Rebuilds volume 12 and its ZIP without rerunning the numerical programs. |
+| `python3 reproduce.py full` | Runs the volume 12 checks and builds the report. |
+| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 12 works. |
 | `python3 reproduce.py full --volume all` | Rebuilds every volume in order with its original checks. |
 
-The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Some earlier full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
+The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Volume 12 and several earlier full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
 
 Each volume keeps the sources and checkers used for that edition, including shared files. The [build wrapper](reproduce.py) assembles the older inputs expected by each script in a temporary directory, then copies the regenerated PDFs and ZIPs to `build/`. The original reports remain untouched. To keep single-volume builds independent, earlier PDFs included in a ZIP come from the committed reports. Timestamps and PDF metadata can change across builds.
 

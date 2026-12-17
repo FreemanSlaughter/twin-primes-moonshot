@@ -1,17 +1,25 @@
 # Project-Gemini
 
-Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. Volume 11 estimates the sum without using the sign of the twin prime count. Volume 10 studies the parity of the number of prime factors of a shifted prime. Volume 9 bounds the error from truncating the weighted sum at 100 factors.
+Research drafts on the [four conjectures](original/wall-conjectures.pdf) in the original problem sheet and a finite weighted sum for twin primes. Volumes 11 and 12 estimate the sum without using the sign of the twin prime count. Volume 10 studies the parity of the number of prime factors of a shifted prime. Volume 9 bounds the error from truncating the weighted sum at 100 factors.
 
 **Twin primes remain open.** The papers give proposed mathematical arguments and reproducible numerical bounds. They have not undergone independent peer review or formal verification. Some articles state additional hypotheses explicitly.
 
 ## Start here
+
+- [Three-page guide to volume 12](reports/TwoMarksGuide.pdf) summarizes the direct estimate, the parity test and a conditional route below 2.5.
+- [Combined direct estimate](reports/twbal.pdf) gives the two bounds and the interval verification for pairs of marked primes.
+- [Lower sieve](reports/twlow.pdf) and [further correction](reports/twlowplus.pdf) recover terms lost in the least-prime subtraction.
+- [Signed progression error](reports/twlev.pdf) specifies the additional estimate needed in the conditional argument.
+- [Complete volume 12](reports/TwoMarksReport.pdf) collects nine articles in 48 pages.
+- [Review and reproduction notes](REVIEW.md) connect the proofs to the source files and arithmetic checks.
+
+### Earlier direct bounds and comparison examples
 
 - [Three-page guide to volume 11](reports/DirectBoundGuide.pdf) summarizes the direct bound and the comparison examples.
 - [Direct estimate](reports/elevenmain.pdf) gives the sieve argument and the stronger conditional result.
 - [Four-factor comparison](reports/ellpfour.pdf) shows what the divisor counts through level $5/8$ can miss.
 - [Mixed moments](reports/elmom.pdf) reduces the problem to a correlation over pairs of composites at gap two.
 - [Complete volume 11](reports/DirectBoundReport.pdf) collects seven articles in 50 pages.
-- [Review and reproduction notes](REVIEW.md) connect the proofs to the source files and arithmetic checks.
 
 ### Earlier parity results
 
@@ -41,7 +49,15 @@ The inequality would give $S_{100}<2.00190886$ for all sufficiently large $x$. A
 
 ## Brandon's question about a direct upper bound
 
-The proposed direct estimate is **$\limsup S_{100}<4.7872$**. This estimate uses the earlier tail analysis and the sieve estimates in volume 10, including [Pascadi's preprint](https://arxiv.org/abs/2505.00653v2). A version using classical level $1/2$ and an earlier absolute tail gives $7.0612$. The additional unproved distribution hypothesis at level $0.90$ in Section 5 of the [direct estimate](reports/elevenmain.pdf) gives $2.497784$ conditionally. **A direct upper bound below $2.5$ remains open.**
+The [volume 12 draft](reports/twbal.pdf) gives **$\limsup S_{100}<4.6977$**, down from $4.7872$. The estimate uses the earlier tail analysis and the distribution arguments of volumes 10 and 11, including [Pascadi's preprint](https://arxiv.org/abs/2505.00653v2). The separate two-factor bound goes from $4.54555$ to $4.41131$. Both calculations avoid using $T\ge0$. A classical version in [volume 11](reports/elevenmain.pdf) uses level $1/2$ and an earlier absolute tail to give $7.0612$ for the full sum.
+
+The new lower sieve saves $0.03537$ by identifying a smaller prime when the marked prime has been wrongly counted as the least. For the remaining rough composite products the upper bound falls from $3.347434$ to $3.293313$ by varying the sieve level with both marked primes of the predecessor and the sizes of the factors of the product. The resulting estimate is
+
+$$
+\limsup S_{100}<2-0.597522+3.293313+0.00190886<4.6977.
+$$
+
+**A direct upper bound below $2.5$ remains open.** The [conditional argument](reports/twlev.pdf) gives $\limsup(S_{100}-\mathcal J_{7/8})<2.492217$. The single signed error sum $\mathcal J_{7/8}$ is defined in Section 3. An upper estimate $\limsup\mathcal J_{7/8}\le0.0077$ would suffice. At exponent $0.874$ the bound with the error subtracted is $2.498054$. No such control on the actual errors is established here.
 
 Subtract the indicator of having no prime factor below $x^{0.276}$, weighted by $\log n/\log x$, from the divisor sum before averaging. This combines the signed factor counts and makes the coefficient of the divisor one vanish exactly. Restore only qualifying composites by sieving their predecessors. The earlier [volume 6 bound](research/06-parity/sixthsieve.tex) of $3.4809$ involves $B+2T/3+R$ after normalization. Dropping the twin term to bound the semiprime sum $B$ would use the excluded sign.
 
@@ -49,13 +65,13 @@ The [four-factor example](reports/ellpfour.pdf) gives artificial weights on odd 
 
 ## A direct test along a sequence
 
-For $a$ in $J=[0.265,0.268]$, retain only primes $p$ in $(x/2,x]$ for which $p+2$ has no prime factor below $x^a$. Let $R_a$ be their count and $Q_a$ their sum weighted by $(-1)^{\Omega(p+2)}$, with $\Omega$ counting prime factors with multiplicity. The [lower sieve](research/10-parity-bounds/tenthpacking.tex) and [switched sieve](reports/tenthswitch.pdf) give the proposed uniform estimate
+For $a$ in $J=[0.265,0.268]$, retain only primes $p$ in $(x/2,x]$ for which $p+2$ has no prime factor below $x^a$. Let $R_a$ be their count and $Q_a$ their sum weighted by $(-1)^{\Omega(p+2)}$, with $\Omega$ counting prime factors with multiplicity. The [improved lower sieve](reports/twlowplus.pdf) and [switched sieve](reports/tenthswitch.pdf) give the proposed uniform estimate
 
 $$
-2T+Q_a-0.1855R_a\ge(0.02636-o(1))N.
+2T+Q_a-0.2194R_a\ge(0.02636-o(1))N.
 $$
 
-This raises the sufficient threshold from [0.1600 in volume 9](reports/ninthadaptive.pdf) to **0.1855 on the same interval**. If $\liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le 0.1855$, then $\limsup T/N\ge0.01318$ and $\liminf S_{100}<1.98872886$. The cutoff may vary with $x$. On $[0.2675,0.2685]$, a threshold of 0.1877 suffices. **The required upper estimate for primes is open.** The truncation error is unchanged.
+This raises the sufficient threshold from [0.1855 in volume 10](reports/ParityBoundsGuide.pdf) to **0.2194 on the same interval**. If $\liminf_{x\to\infty}\inf_{a\in J}Q_a/R_a\le 0.2194$, then $\limsup T/N\ge0.01318$ and $\liminf S_{100}<1.98872886$. The cutoff may vary with $x$. On $[0.2675,0.2685]$, a threshold of 0.2239 suffices. **The required upper estimate for primes is open.** The truncation error is unchanged.
 
 The [fixed-gap paper](reports/tenthfixed.pdf) keeps the test on $m+2$ and allows $m$ to have up to three prime factors, all at least $x^{1/7}$. For this larger set the draft proves a bias below 0.1313. With up to four factors, all at least $x^{1/8}$, the bound is below $-0.0019$. Transferring either bound to prime $m$ requires controlling the contribution from composite $m$. The [two-sided paper](reports/tenthpair.pdf) instead gives sufficient conditions on a correlation at the single shift two. Those conditions also remain open.
 
@@ -67,7 +83,7 @@ Run the commands below from this directory (`papers/project-gemini/`) with Pytho
 python3 reproduce.py quick
 ```
 
-This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. It also checks selected volume 10 bounds, the volume 11 direct calculation and the four-factor comparison. The direct calculation should print 4.787189922 as its rounded upper estimate. The inequalities are checked with rational arithmetic.
+This uses only the standard library and the committed count tables. The combined total should read `0.001908857120427003`. It also checks selected volume 10 bounds, the volume 11 direct calculation and the four-factor comparison. For volume 12 it checks the conditional thresholds and the minimum cost of the square method. Use the full build for the direct estimate and its interval certificates. The inequalities are checked with rational arithmetic.
 
 To regenerate the volume 9 count tables, run the following with a C++17 compiler named `g++` that supports 128-bit integers and signed-overflow checks.
 
@@ -75,14 +91,14 @@ To regenerate the volume 9 count tables, run the following with a C++17 compiler
 (cd research/09-moving-cutoff && python3 ninthmain_check.py)
 ```
 
-For a full rebuild of volume 11, install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
+For a full rebuild of volume 12, use the same C++ compiler and install TeX Live with `pdflatex`, Latin Modern and the packages used by the papers, then run
 
 ```sh
 python3 -m pip install -r requirements.txt
 python3 reproduce.py full
 ```
 
-The PDFs and regenerated source archive go to `build/11-direct-bound/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
+The PDFs and regenerated source archive go to `build/12-two-marks/`. See [REVIEW.md](REVIEW.md) for earlier volumes and a faster PDF-only build.
 
 ## Research archive
 
@@ -90,6 +106,7 @@ Each volume preserves its original notation and numerical bounds. Later estimate
 
 | Volume | Report | Guide | Sources and checks |
 | --- | --- | --- | --- |
+| 12 | [Sharper direct bounds with two marked primes](reports/TwoMarksReport.pdf) | [3 pages](reports/TwoMarksGuide.pdf) | [Two marks](research/12-two-marks/) |
 | 11 | [A direct bound for the 100-factor sum](reports/DirectBoundReport.pdf) | [3 pages](reports/DirectBoundGuide.pdf) | [Direct bound](research/11-direct-bound/) |
 | 10 | [One-sided parity estimates at shift two](reports/ParityBoundsReport.pdf) | [3 pages](reports/ParityBoundsGuide.pdf) | [Parity bounds](research/10-parity-bounds/) |
 | 9 | [The 100-factor error with a moving cutoff](reports/MovingCutoffReport.pdf) | [3 pages](reports/MovingCutoffGuide.pdf) | [Moving cutoff](research/09-moving-cutoff/) |
