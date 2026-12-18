@@ -1,5 +1,17 @@
 # Reviewing the direct, parity and truncation estimates
 
+## Volume 13 proof and checks
+
+Read the [guide](reports/ThreeMarksGuide.pdf) and [verification notes](research/13-three-marks/NOTES13.md). Page numbers refer to the [43-page report](reports/ThreeMarksReport.pdf). The first three papers give the direct bounds without a sign assumption on the twin count.
+
+1. Pages 4–8 give the [combined proof](reports/thbuch.pdf). Check the cancellation at divisor one and the identity at the old level before inserting higher levels. The [interval verifier](research/13-three-marks/thbuch_check.cpp) checks the [level table](research/13-three-marks/thbuch.raw). The [arithmetic](research/13-three-marks/thbuch_check.py) uses a lower bound on the savings over a whole cell, including when the old level depends on a choice of prime.
+2. Pages 9–14 establish the [lower estimate](reports/thlow.pdf). Check that each new mark is part of the earlier subtraction, that the two gains are disjoint and that the factors of the modulus can be grouped at the claimed levels. The earlier lower bound of 1.17611 is an input.
+3. Pages 15–20 bound the [cost on rough composites](reports/thmark.pdf). Inspect the pointwise correction when the polynomial is negative, the direction of each sieve, and the dependence of the level on the sizes of the marked primes.
+4. Pages 21–26 cover [rough triples](reports/thtri.pdf) and the separate estimate allowing semiprime successors. Check the opposing signs of the two decompositions and uniformity when the cutoff varies. The upper bound on the actual prime bias remains open.
+5. Pages 27–33 give the [sign test](reports/thnew.pdf). Check the classification of exceptional composites, counting from both ends and the distribution estimates for both shifts. A lower bound on the correlation is still needed.
+6. Pages 34–39 give a [signed error](reports/thlev.pdf). Verify the unique assignment of marks and the correction on products of five primes. Inclusion of the restricted moduli in the volume 12 set compares absolute errors only.
+7. Pages 40–43 study the [semiprime weight](reports/thdual.pdf). Check the positive kernel, support extension, dual inequality and discrete limit. This obstruction applies to the specified pricing rule.
+
 ## Volume 12 proof and checks
 
 Read the [guide](reports/TwoMarksGuide.pdf) and [verification notes](research/12-two-marks/NOTES12.md). Page numbers here refer to the [48-page report](reports/TwoMarksReport.pdf).
@@ -56,13 +68,13 @@ Run these commands from the Project-Gemini directory under `papers/`. Keep asser
 
 | Command | What it does |
 | --- | --- |
-| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected bounds in volumes 10 through 12. |
-| `python3 reproduce.py pdf` | Rebuilds volume 12 and its ZIP without rerunning the numerical programs. |
-| `python3 reproduce.py full` | Runs the volume 12 checks and builds the report. |
-| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 12 works. |
+| `python3 reproduce.py quick` | Sums the volume 9 tables and checks selected bounds in volumes 10 through 13. |
+| `python3 reproduce.py pdf` | Rebuilds volume 13 and its ZIP without rerunning the numerical programs. |
+| `python3 reproduce.py full` | Runs the volume 13 checks and builds the report. |
+| `python3 reproduce.py pdf --volume 7` | Rebuilds a selected earlier report. Any number from 1 through 13 works. |
 | `python3 reproduce.py full --volume all` | Rebuilds every volume in order with its original checks. |
 
-The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Volume 12 and several earlier full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
+The PDF builds need PyMuPDF (installed with `python3 -m pip install -r requirements.txt`) and TeX Live with Latin Modern, `pdflatex`, `microtype`, `mathtools`, `booktabs`, `fancyhdr` and `hyperref`. Some earlier build scripts always run their arithmetic checks. Volume 13 and several earlier full runs also need `g++` with C++17, signed 128-bit integers and the signed integer overflow sanitizer. Allow several minutes for the larger computations.
 
 Each volume keeps the sources and checkers used for that edition, including shared files. The [build wrapper](reproduce.py) assembles the older inputs expected by each script in a temporary directory, then copies the regenerated PDFs and ZIPs to `build/`. The original reports remain untouched. To keep single-volume builds independent, earlier PDFs included in a ZIP come from the committed reports. Timestamps and PDF metadata can change across builds.
 
